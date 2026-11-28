@@ -5,7 +5,7 @@ authors = [
 ]
 license = {file = "LICENSE"}
 readme = "README.md"
-dynamic = ["version", "dependencies"]
+dynamic = ["version", "dependencies", "optional-dependencies"]
 classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -22,5 +22,12 @@ find = {}
 version = {file = "VERSION"}
 dependencies = { file = ["requirements.txt"] }
 
+[tool.setuptools.dynamic.optional-dependencies]
+dev = { file = ["requirements-dev.txt"] }
+
 [project.scripts]
 gitops-configserver = "gitops_configserver.cli:main"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]

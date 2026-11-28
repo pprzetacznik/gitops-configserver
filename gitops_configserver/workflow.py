@@ -44,18 +44,14 @@ class ProvisioningCommand(WorkflowCommand):
         if not request:
             return {}
         tenants_list = self.tenants_config_loader.index().get("tenants", [])
-        global_repositories = self.tenants_config_loader.index().get(
-            "repositories", []
-        )
+        global_repositories = self.tenants_config_loader.index().get("repositories", [])
         for repository_name, repository_value in global_repositories.items():
             global_repositories[repository_name]["files"] = []
         for tenant_name in tenants_list:
             # tenant_config = self.tenants_config_loader.tenant(tenant_name)
             for file_entry in request[tenant_name]["files"]:
                 if file_entry.get("repo") in global_repositories:
-                    global_repositories[file_entry.get("repo")]["files"] += [
-                        file_entry
-                    ]
+                    global_repositories[file_entry.get("repo")]["files"] += [file_entry]
         logger.info(f"global_repositories: {global_repositories}")
         git_provisioner = GitProvisioner(self.config, self.git_wrapper)
         result = git_provisioner.provision(global_repositories)
