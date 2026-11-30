@@ -19,7 +19,7 @@ Inspired by puppet, kustomized and GitOps practices.
 ## Usage
 
 ```
-$ python -m gitops_server.cli config_gen -h
+$ python -m gitops_configserver.cli config_gen -h
 usage: cli.py config_gen [-h] --config_dir CONFIG_DIR
 
 options:
@@ -33,7 +33,7 @@ Example target repository:
 * https://github.com/pprzetacznik/gitops-configserver-tests
 
 ```
-$ python -m gitops_server.cli server --config_dir=config
+$ python -m gitops_configserver.cli server --config_dir=config
 ...
 $ curl http://localhost:8002/configs
 {"tenants":["tenant1"]}

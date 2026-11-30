@@ -20,9 +20,7 @@ def setup_logger():
         )
         console = logging.StreamHandler()
         console.setLevel(logging.DEBUG)
-        formatter = logging.Formatter(
-            "%(name)-12s: %(levelname)-8s %(message)s"
-        )
+        formatter = logging.Formatter("%(name)-12s: %(levelname)-8s %(message)s")
         console.setFormatter(formatter)
         logging.getLogger("").addHandler(console)
     logger = logging.getLogger(__name__)
@@ -42,6 +40,7 @@ class Config:
 
     HOST = getenv("GITOPS_CONFIGSERVER__HOST", "0.0.0.0")
     PORT = getenv("GITOPS_CONFIGSERVER__PORT", "8002")
+    USE_RELOADER = True
 
     GH_PAT = getenv("GH_PAT")
 
