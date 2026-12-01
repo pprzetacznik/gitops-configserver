@@ -6,6 +6,8 @@
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/gitops-configserver)](https://pypi.org/project/gitops-configserver/)
 [![Documentation Status](https://readthedocs.org/projects/gitops-configserver/badge/?version=latest)](https://gitops-configserver.readthedocs.io/en/latest/?badge=latest)
 
+[Dockerhub](https://hub.docker.com/repository/docker/pprzetacznik/gitops_configserver/general)
+
 Inspired by puppet, kustomized and GitOps practices.
 
 ## Planned features
@@ -82,6 +84,36 @@ build:
   * `Repository permissions` and select `Content`
 
 Set the token as `$GH_PAT` in your local environment.
+
+## Docker container
+
+Building
+```bash
+$ ./run.sh build_docker
+```
+
+Running
+```bash
+$ ./run.sh run_docker
+gitops_configserver.config: INFO     Started
+ * Serving Flask app 'gitops_configserver.server'
+ * Debug mode: off
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8002
+ * Running on http://172.17.0.2:8002
+werkzeug    : INFO     Press CTRL+C to quit
+```
+
+## Precommit run
+
+Run all precommit files
+```
+$ pre-commit run --all-files --verbose
+```
+
+```
+$ pre-commit run black --all-files --verbose
+```
 
 ## Publish new release
 
