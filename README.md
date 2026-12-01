@@ -104,13 +104,23 @@ gitops_configserver.config: INFO     Started
 werkzeug    : INFO     Press CTRL+C to quit
 ```
 
+Run from dockerhub
+```
+$ docker run -it --rm \
+    -v $(pwd)/config:/config \
+    -p 8002:8002 \
+    pprzetacznik/gitops_configserver:1.5.20261201023643 \
+    --config_dir=/config \
+    1.5.20261201022128
+```
+
 ## Precommit run
 
-Run all precommit files
+Run all precommit rules
 ```
 $ pre-commit run --all-files --verbose
 ```
-
+Run only precommit for black
 ```
 $ pre-commit run black --all-files --verbose
 ```
