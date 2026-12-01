@@ -28,4 +28,17 @@ case $ACTION in
       --template_name=build_variants.yaml \
       --facts='{"environment": "test"}'
     ;;
+  build_docker)
+    docker build \
+      -t gitops_configserver:$(cat VERSION) \
+      -f Dockerfile \
+      .
+    ;;
+  run_docker)
+    docker run -it --rm \
+      -v $(pwd)/config:/config \
+      -p 8002:8002 \
+      gitops_configserver:$(cat VERSION) \
+      --config_dir=/config
+    ;;
 esac
